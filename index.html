@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>0x09</title>
+<!-- 01001100 01001111 01001111 01001011 00100000 01001001 01001110 00100000 01000011 01001111 01001110 01010011 01001111 01001100 01000101 -->
+<style>
+body{background:#030303;color:#a00;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;overflow:hidden;text-align:center}
+.t{font-size:1.8rem;letter-spacing:3px;animation:f 3.5s infinite}
+@keyframes f{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,24%,55%{opacity:.08}}
+.s{color:#383838;font-size:.85rem;margin-top:12px}
+input{background:#0a0a0a;border:1px solid #262626;color:#0f0;padding:9px 14px;margin-top:28px;font-family:inherit;outline:none;text-align:center;width:240px}
+button{background:#140000;border:1px solid #400;color:#a00;padding:9px 18px;margin-top:10px;cursor:pointer;font-family:inherit}
+button:hover{background:#290000}
+#e{color:#f00;font-size:.8rem;margin-top:10px;display:none}
+#d{display:none;color:#0f0;margin-top:22px;max-width:520px;line-height:1.6;word-break:break-all}
+.b{color:#090;font-size:.75rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="t">BRX ZLOO EH RYHUWDNHQ EB SXQLVKPHQW</div>
+<div class="s">ï¿½ÐžÐ Ðž Ð£Ð–Ð• Ð¡ÐœÐžÐ¢Ð Ð˜Ð¢ Ð Ð  Ð¢Ð•Ð‘Ð¯ï¿½ // 09</div>
+<input type="text" id="k" placeholder="KEY">
+<button onclick="c()">ENTER</button>
+<div id="e">ERR_403: INVALID_KEY</div>
+<div id="d">
+  [ACCESS_GRANTED]<br>
+  ARCHIVE_URL (ROT13): <b>uggcf://jjj.lbhghor.pbz/jngpu?i=qDj4j9JtKpD</b>
+  <div class="b">01001110 01000101 01010110 01000101 01010010 00100000 01000111 01001111 01001110 01001110 01000001 00100000 01000111 01001001 01010110 01000101 00100000 01011001 01001111 01010101 00100000 01010101 01010000</div>
+</div>
+<script>
+console.log("%cSTOP.", "color:#f00;font-size:22px;font-weight:bold");
+console.log("KEY (B64): 0K3QotCeINCd0JUg0JjQnNCV0JXQoiDQodCc0KvQodCb0JA=");
+async function c(){
+  var v=document.getElementById("k").value.trim().toUpperCase().replace(/\s+/g," ");
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
+  var h=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(h==="872c86a7669b2f767b56b08f5a60df9821f66f3a3ab0376640262a7cf8f8b2a5"){
+    document.getElementById("e").style.display="none";
+    document.getElementById("d").style.display="block";
+  }else{
+    document.getElementById("e").style.display="block";
+  }
+}
+</script>
+</body>
+</html>
